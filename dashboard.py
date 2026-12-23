@@ -29,5 +29,17 @@ def main():
     print(f"기준값 {THRESHOLD}도 초과 횟수: {exceeded_count}회")
 
 
+    print("\n온도 상황판")
+    for row in sorted(records, key=lambda row: row["시간"]):
+        temperature = float(row["온도"])
+        bar = "■" * max(0, int(temperature - 45))
+        line = f'{row["시간"]} {row["온도"]}도'
+        if bar:
+            line += f" {bar}"
+        if temperature > THRESHOLD:
+            line += " 경보"
+        print(line)
+
+
 if __name__ == "__main__":
     main()
