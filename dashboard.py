@@ -11,7 +11,7 @@ def main():
     with CSV_PATH.open(newline="", encoding="utf-8-sig") as file:
         records = list(csv.DictReader(file))
 
-    print("우리 공장 온도 관제판")
+    print("이광수의 공장 온도 관제판")
     print(f"기록 수: {len(records)}건")
 
     if not records:
